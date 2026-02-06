@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-purple-500/20;
+  }
+  
+  body {
+    @apply font-mono antialiased;
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-xl bg-slate-900/60 border border-purple-500/20;
+  }
+  
+  .glow {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.2), 0 0 20px rgba(168, 85, 247, 0.2);
+  }
+  to {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4), 0 0 30px rgba(168, 85, 247, 0.3);
+  }
+}
+
+.crypto-card {
+  @apply glass rounded-2xl p-6 hover:border-purple-500/40 transition-all duration-300;
+}
+
+.crypto-card:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  @apply bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 
+         text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 
+         transform hover:scale-105 active:scale-95 shadow-lg;
+}
+
+.btn-secondary {
+  @apply glass hover:bg-slate-800/80 text-purple-300 font-semibold px-6 py-3 
+         rounded-xl transition-all duration-300 border border-purple-500/30;
+}
+
+.stat-card {
+  @apply glass rounded-xl p-4 hover:border-purple-500/40 transition-all duration-300;
+}
+
+.batch-progress {
+  @apply w-full h-2 bg-slate-800 rounded-full overflow-hidden;
+}
+
+.batch-progress-bar {
+  @apply h-full bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full 
+         transition-all duration-500 ease-out;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-purple-500/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-purple-500;
+}
+
+/* Number input styling */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
